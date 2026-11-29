@@ -1,16 +1,65 @@
-const screenshots={
-  island:{src:'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/island.png',title:'The Island',alt:'MacIsland The Island interface screenshot'},
-  dashboard:{src:'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/dashboard.png',title:'Home Dashboard',alt:'MacIsland home dashboard screenshot'},
-  music:{src:'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/music.png',title:'Music Player',alt:'MacIsland music player screenshot'},
-  settings:{src:'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/settings.png',title:'Settings',alt:'MacIsland settings screenshot'}
+const screenshotSet = {
+  dashboard: {
+    src: 'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/dashboard.png',
+    title: 'Home Dashboard',
+    alt: 'Real MacIsland home dashboard screenshot'
+  },
+  music: {
+    src: 'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/music.png',
+    title: 'Music & Audio',
+    alt: 'Real MacIsland music and audio screenshot'
+  },
+  settings: {
+    src: 'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/settings.png',
+    title: 'Settings & Customization',
+    alt: 'Real MacIsland settings screenshot'
+  },
+  battery: {
+    src: 'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/battery.png',
+    title: 'Battery & Connected Devices',
+    alt: 'Real MacIsland battery and connected devices screenshot'
+  }
 };
-const image=document.querySelector('#showcase-image');
-const caption=document.querySelector('#image-caption-title');
-document.querySelectorAll('.showcase-tab').forEach(button=>button.addEventListener('click',()=>{
-  const item=screenshots[button.dataset.image]; if(!item)return;
-  document.querySelectorAll('.showcase-tab').forEach(tab=>{const active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
-  image.style.opacity='0'; window.setTimeout(()=>{image.src=item.src;image.alt=item.alt;caption.textContent=item.title;image.style.opacity='1';},140);
-}));
-const menu=document.querySelector('.menu-toggle'); const nav=document.querySelector('.desktop-nav');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
-nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+
+const previewImage = document.querySelector('#screen-image');
+const previewTitle = document.querySelector('#screen-title');
+const tabs = [...document.querySelectorAll('.showcase-tab')];
+
+function selectScreenshot(key, button) {
+  const item = screenshotSet[key];
+  if (!item || !previewImage) return;
+  tabs.forEach(tab => {
+    const active = tab === button;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+  });
+  previewImage.classList.add('is-loading');
+  const nextImage = new Image();
+  nextImage.onload = () => {
+    previewImage.src = item.src;
+    previewImage.alt = item.alt;
+    previewTitle.textContent = item.title;
+    previewImage.classList.remove('is-loading');
+  };
+  nextImage.onerror = () => {
+    previewImage.classList.remove('is-loading');
+  };
+  nextImage.src = item.src;
+}
+
+tabs.forEach(tab => tab.addEventListener('click', () => selectScreenshot(tab.dataset.screen, tab)));
+
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.nav');
+if (menuButton && navigation) {
+  menuButton.addEventListener('click', () => {
+    const expanded = navigation.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(expanded));
+    menuButton.setAttribute('aria-label', expanded ? 'Close navigation' : 'Open navigation');
+  });
+  navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navigation.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+  }));
+}
