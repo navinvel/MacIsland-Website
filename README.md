@@ -27,3 +27,7 @@ After the first push, open **Settings → Pages** and make sure the publishing s
 ## Screenshots
 
 The screenshot gallery uses the official image assets in the MacIsland-Releases repository.
+
+## Favicon
+
+The site uses the supplied MacIsland app icon via `favicon.ico`, PNG favicon sizes, `apple-touch-icon.png`, and `site.webmanifest`.
