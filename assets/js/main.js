@@ -2,22 +2,22 @@ const screenshotSet = {
   dashboard: {
     src: 'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/dashboard.png',
     title: 'Home Dashboard',
-    alt: 'Real MacIsland home dashboard screenshot'
+    alt: 'Real TopNest home dashboard screenshot'
   },
   music: {
     src: 'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/music.png',
     title: 'Music & Audio',
-    alt: 'Real MacIsland music and audio screenshot'
+    alt: 'Real TopNest music and audio screenshot'
   },
   settings: {
     src: 'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/settings.png',
     title: 'Settings & Customization',
-    alt: 'Real MacIsland settings screenshot'
+    alt: 'Real TopNest settings screenshot'
   },
   battery: {
     src: 'https://raw.githubusercontent.com/navinvel/MacIsland-Releases/main/assets/screenshots/battery.png',
     title: 'Battery & Connected Devices',
-    alt: 'Real MacIsland battery and connected devices screenshot'
+    alt: 'Real TopNest battery and connected devices screenshot'
   }
 };
 

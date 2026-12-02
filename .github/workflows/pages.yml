@@ -1,4 +1,4 @@
-name: Deploy MacIsland website to GitHub Pages
+name: Deploy TopNest website to GitHub Pages
 on:
   push:
     branches: [main]

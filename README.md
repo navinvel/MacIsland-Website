@@ -1,6 +1,6 @@
-# MacIsland Website
+# TopNest Website
 
-Official website for [MacIsland](https://github.com/navinvel/MacIsland-Releases), a Dynamic Island-inspired native macOS utility for MacBooks with a built-in notch.
+Official website for [TopNest](https://github.com/navinvel/MacIsland-Releases), a Dynamic Island-inspired native macOS utility for MacBooks with a built-in notch.
 
 ## Local preview
 
@@ -30,4 +30,4 @@ The screenshot gallery uses the official image assets in the MacIsland-Releases 
 
 ## Favicon
 
-The site uses the supplied MacIsland app icon via `favicon.ico`, PNG favicon sizes, `apple-touch-icon.png`, and `site.webmanifest`.
+The site uses the supplied TopNest app icon via `favicon.ico`, PNG favicon sizes, `apple-touch-icon.png`, and `site.webmanifest`.
