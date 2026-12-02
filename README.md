@@ -20,7 +20,7 @@ After the first push, open **Settings → Pages** and make sure the publishing s
 
 ## Product links
 
-- Download: https://github.com/navinvel/MacIsland-Releases/releases/download/1.0.1/TopNest.dmg
+- Download: https://github.com/navinvel/MacIsland-Releases/releases/latest/download/TopNest.dmg
 - Releases: https://github.com/navinvel/MacIsland-Releases/releases
 - Source and support: https://github.com/navinvel/MacIsland-Releases
 
